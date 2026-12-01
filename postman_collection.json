@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Fuel Route Planner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base_url", "value": "http://127.0.0.1:8000" }],
+  "item": [
+    {
+      "name": "Plan route (GET) - New York to Los Angeles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/route/?start=New York, NY&finish=Los Angeles, CA&include_geometry=false",
+          "host": ["{{base_url}}"], "path": ["api", "route", ""],
+          "query": [
+            { "key": "start", "value": "New York, NY" },
+            { "key": "finish", "value": "Los Angeles, CA" },
+            { "key": "include_geometry", "value": "false" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Plan route (POST JSON) - Chicago to Denver, quarter tank",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Denver, CO\",\n  \"start_fuel_gallons\": 12.5\n}" },
+        "url": { "raw": "{{base_url}}/api/route/", "host": ["{{base_url}}"], "path": ["api", "route", ""] }
+      }
+    },
+    {
+      "name": "Plan route - pure cheapest (no stop penalty)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/route/?start=Seattle, WA&finish=Miami, FL&stop_penalty=0&include_geometry=false",
+          "host": ["{{base_url}}"], "path": ["api", "route", ""],
+          "query": [
+            { "key": "start", "value": "Seattle, WA" },
+            { "key": "finish", "value": "Miami, FL" },
+            { "key": "stop_penalty", "value": "0" },
+            { "key": "include_geometry", "value": "false" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Plan route - street address + coordinates",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/route/?start=1600 Pennsylvania Ave NW, Washington, DC&finish=33.749,-84.388",
+          "host": ["{{base_url}}"], "path": ["api", "route", ""],
+          "query": [
+            { "key": "start", "value": "1600 Pennsylvania Ave NW, Washington, DC" },
+            { "key": "finish", "value": "33.749,-84.388" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Error - location outside the USA",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/route/?start=Paris, France&finish=Denver, CO",
+          "host": ["{{base_url}}"], "path": ["api", "route", ""],
+          "query": [
+            { "key": "start", "value": "Paris, France" },
+            { "key": "finish", "value": "Denver, CO" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Map (open in browser)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/map/?start=New York, NY&finish=Los Angeles, CA",
+          "host": ["{{base_url}}"], "path": ["map", ""],
+          "query": [
+            { "key": "start", "value": "New York, NY" },
+            { "key": "finish", "value": "Los Angeles, CA" }
+          ]
+        }
+      }
+    }
+  ]
+}
